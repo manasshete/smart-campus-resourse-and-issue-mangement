@@ -62,3 +62,29 @@ Self-signup (`/signup`) can still create additional student, faculty, or staff a
 
 - Set `NODE_ENV=production`, `secure` cookies, and HTTPS.
 - Point `CLIENT_URL` to the deployed SPA origin for CORS + cookies.
+
+## Deployment checklist (quick)
+
+### Backend (Render/Railway/Fly or any Node host)
+
+1. Deploy `server/` as a Node service.
+2. Set start command to `npm start`.
+3. Add env vars from `server/.env.example`:
+   - required: `MONGO_URI`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `CLIENT_URL`
+   - recommended: `NODE_ENV=production`
+4. Ensure MongoDB Atlas allows your host IP/network.
+5. Verify health endpoint: `GET /api/health`.
+
+### Frontend (Vercel/Netlify or static host)
+
+1. Deploy `client/` as a Vite static app.
+2. Build command: `npm run build`.
+3. Publish directory: `dist`.
+4. Set `VITE_API_URL` to backend origin only (for example `https://api.example.com`), not `/api`.
+5. After deploy, log in once and verify authenticated API calls succeed with cookies enabled.
+
+### Security before going live
+
+- Rotate any secrets that were ever committed (`MONGO_URI`, JWT secrets, Cloudinary keys).
+- Keep `.env` files out of git (already ignored).
+- Use HTTPS only in production.
